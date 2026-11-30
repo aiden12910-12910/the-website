@@ -101,24 +101,24 @@ powershell
 npx wrangler deploy
 ```
 4. Bind a custom domain: Cloudflare Dashboard → Workers & Pages → the-website → Settings → Domains & Routes → Add → Custom Domain → the-website.uran1um.dpdns.org.
+### Other / 其它
+**GitHub 65536-character limit / GitHub 65536 字符上限**
+- GitHub issue bodies have a hard limit of 65,536 characters. The site truncates log bundles at 60,000 characters and appends [TRUNCATED] before sending, so submissions won't fail with a 422.
 
-GitHub 65536-character limit / GitHub 65536 字符上限
-GitHub issue bodies have a hard limit of 65,536 characters. The site truncates log bundles at 60,000 characters and appends [TRUNCATED] before sending, so submissions won't fail with a 422.
+- GitHub Issue 正文有 65,536 字符的硬性上限。本站会在发送前把日志截断到 60,000 字符并附加 [TRUNCATED]，避免提交时因超限返回 422。
 
-GitHub Issue 正文有 65,536 字符的硬性上限。本站会在发送前把日志截断到 60,000 字符并附加 [TRUNCATED]，避免提交时因超限返回 422。
+**Other notes / 其他说明**
+- Dino was removed because it couldn't be opened via hyperlinks.
+- 移除 Dino，因为无法通过超链接打开。
 
-Other notes / 其他说明
-Dino was removed because it couldn't be opened via hyperlinks.
-移除 Dino，因为无法通过超链接打开。
+- sandboxels was removed — it's not working, play it on neal.fun.
+- 移除 sandboxels —— 用不了，去 neal.fun 玩。
 
-sandboxels was removed — it's not working, play it on neal.fun.
-移除 sandboxels —— 用不了，去 neal.fun 玩。
+- chess.com was removed — it wasn't working with href="".
+- 移除 chess.com —— 用 href="" 打开时用不了。
 
-chess.com was removed — it wasn't working with href="".
-移除 chess.com —— 用 href="" 打开时用不了。
-
-Game lag has nothing to do with me; I'm only responsible for aggregating websites and migrating blocked sites to new domains.
-游戏卡顿与我无关；我只负责聚合网站、把被墙的站迁移到新域名让它继续能用。
+- Game lag has nothing to do with me; I'm only responsible for aggregating websites and migrating blocked sites to new domains.
+- 游戏卡顿与我无关；我只负责聚合网站、把被ban的站迁移到新域名让它继续能用。
 
 ## License / 许可证
 MIT, See LICENCE in repo
