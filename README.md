@@ -49,6 +49,7 @@ Some websites reject being embedded and will open in a new tab instead.
 ⚠️ **安全说明：** 手动登录没有密码。任何人都能输入开发者邮箱看到 Dev Mode，但敏感操作（比如清理 Issue）仍然由后端读取 `allowed-emails.json` 验证。
 
 ## Project structure / 项目结构
+```
 the-website/
 ├── wrangler.jsonc
 ├── public/
@@ -64,8 +65,9 @@ the-website/
 ├── .github/workflows/
 │ └── clear-issues.yml
 └── README.md
+```
 
-text
+
 
 All front-end JS is merged into `public/js/app.js`. The API logic lives in `src/index.js` as a Cloudflare Worker.
 
