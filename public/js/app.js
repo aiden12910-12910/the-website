@@ -645,7 +645,7 @@ function winTokensToDisplay() {
 }
 
 function winCheckUnlock() {
-    if (winInputSequence.indexOf('12345') !== -1) {
+    if (winInputSequence.indexOf('123456') !== -1) {
         if (typeof unlockSecretZone === 'function') unlockSecretZone();
     }
 }
