@@ -1,6 +1,6 @@
 # the-website
 
-A collection of unblocked games, with a calculator on the front page that unlocks the game list when you type `12345`.
+A collection of unblocked games, with a calculator on the front page that unlocks the game list when you type `123456`.
 
 ## Hosting / 托管
 
@@ -15,7 +15,7 @@ The old Vercel deployment is paused because the Hobby plan limits were exceeded.
 
 ## Password / 密码
 
-`12345`
+`123456`
 
 You can type it on the keyboard, or click the calculator buttons in that order.
 
