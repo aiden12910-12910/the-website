@@ -978,27 +978,3 @@ document.addEventListener('keydown', function(e) {
 winUpdateDisplay();
 winSetMode('scientific');
 
-/*
-// Project selector with hover URL menus
-window.showProjectChoices = function(containerId) {
-    var container = document.getElementById(containerId);
-    if (!container) return;
-    var projects = [
-        {label:'The Website', urls:['https://the-website.plat1num.xyz.ci/','https://the-website.plat1num.dpdns.org/','https://the-website.plat1num-mirror.xyz.ci/']},
-        {label:'Pluton1um', developing:true},
-        {label:'Aiden Home', urls:['https://plat1num.xyz.ci/','https://plat1num.dpdns.org/','https://plat1num-mirror.xyz.ci/']},
-        {label:'C0balt', urls:['https://c0balt.plat1num.xyz.ci/','https://c0balt.plat1num.dpdns.org/','https://c0balt.plat1num-mirror.xyz.ci/']},
-        {label:'Titan1um', urls:['https://titan1um.plat1num.xyz.ci/','https://titan1um.plat1num.dpdns.org/','https://titan1um.plat1num-mirror.xyz.ci/']}
-    ];
-    var labels = ['Primary','Backup','Mirror'];
-    container.className = 'oauth-box project-choice-card';
-    container.innerHTML = '<div class="project-choice-title">Projects</div><div class="project-choice-list">' +
-        projects.map(function(project) {
-            if (project.developing) return '<div class="project-choice-item disabled"><button type="button" disabled>' + project.label + '<span class="project-status">In development</span></button></div>';
-            var links = project.urls.map(function(url, index) {
-                return '<a href="' + url + '" target="_blank" rel="noopener">' + labels[index] + '<span>' + url.replace(/^https?:\/\//,'') + '</span></a>';
-            }).join('');
-            return '<div class="project-choice-item"><button type="button">' + project.label + '<span class="project-arrow">›</span></button><div class="project-choice-menu">' + links + '</div></div>';
-        }).join('') + '</div>';
-};
-*/
