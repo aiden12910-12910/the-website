@@ -979,19 +979,25 @@ winUpdateDisplay();
 winSetMode('scientific');
 
 
-// Pluton1um project selector / 项目选择器
+// Project selector with hover URL menus
 window.showProjectChoices = function(containerId) {
     var container = document.getElementById(containerId);
     if (!container) return;
     var projects = [
-        {name:'the-website', label:'The Website', url:'https://the-website.plat1num.xyz.ci/'},
-        {name:'pluton1um', label:'Pluton1um', url:'#', developing:true},
-        {name:'aiden-home', label:'Aiden Home', url:'https://plat1num.xyz.ci/'},
-        {name:'c0balt', label:'C0balt', url:'https://c0balt.plat1num.xyz.ci/'},
-        {name:'titan1um', label:'Titan1um', url:'https://titan1um.plat1num.xyz.ci/'}
+        {label:'The Website', urls:['https://the-website.plat1num.xyz.ci/','https://the-website.plat1num.dpdns.org/','https://the-website.plat1num-mirror.xyz.ci/']},
+        {label:'Pluton1um', developing:true},
+        {label:'Aiden Home', urls:['https://plat1num.xyz.ci/','https://plat1num.dpdns.org/','https://plat1num-mirror.xyz.ci/']},
+        {label:'C0balt', urls:['https://c0balt.plat1num.xyz.ci/','https://c0balt.plat1num.dpdns.org/','https://c0balt.plat1num-mirror.xyz.ci/']},
+        {label:'Titan1um', urls:['https://titan1um.plat1num.xyz.ci/','https://titan1um.plat1num.dpdns.org/','https://titan1um.plat1num-mirror.xyz.ci/']}
     ];
-    container.innerHTML = '<strong>Projects / 项目</strong><br>' + projects.map(function(project) {
-        if (project.developing) return '<span class="game-link" style="opacity:.6;cursor:not-allowed;">' + project.label + '（开发中 / 暂不可进入）</span>';
-        return '<a class="game-link" target="_blank" rel="noopener" href="' + project.url + '">' + project.label + '</a>';
-    }).join('<br>');
+    var labels = ['Primary','Backup','Mirror'];
+    container.className = 'project-choice-card';
+    container.innerHTML = '<div class="project-choice-title">Projects</div><div class="project-choice-list">' +
+        projects.map(function(project) {
+            if (project.developing) return '<div class="project-choice-item disabled"><button type="button" disabled>' + project.label + '<span class="project-status">In development</span></button></div>';
+            var links = project.urls.map(function(url, index) {
+                return '<a href="' + url + '" target="_blank" rel="noopener">' + labels[index] + '<span>' + url.replace(/^https?:\/\//,'') + '</span></a>';
+            }).join('');
+            return '<div class="project-choice-item"><button type="button">' + project.label + '<span class="project-arrow">›</span></button><div class="project-choice-menu">' + links + '</div></div>';
+        }).join('') + '</div>';
 };
