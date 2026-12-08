@@ -978,7 +978,7 @@ document.addEventListener('keydown', function(e) {
 winUpdateDisplay();
 winSetMode('scientific');
 
-
+/*
 // Project selector with hover URL menus
 window.showProjectChoices = function(containerId) {
     var container = document.getElementById(containerId);
@@ -1001,3 +1001,4 @@ window.showProjectChoices = function(containerId) {
             return '<div class="project-choice-item"><button type="button">' + project.label + '<span class="project-arrow">›</span></button><div class="project-choice-menu">' + links + '</div></div>';
         }).join('') + '</div>';
 };
+*/
