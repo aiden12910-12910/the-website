@@ -6,6 +6,24 @@
     <title id="page-title">Calculator - Advanced</title>
     <link rel="stylesheet" href="css/style.css">
     <link id="page-icon" rel="shortcut icon" href="image.ico" type="image/x-icon">
+<style>
+.domain-choice-box,.project-choice-card{background:var(--surface,#e7f3ff);border:1px solid #8bc7ff;border-radius:8px;padding:14px 18px;margin:10px 0;color:var(--text,#123);box-sizing:border-box}
+.domain-choice-box{line-height:1.7}
+.domain-choice-title,.project-choice-title{font-weight:700;font-size:17px;margin-bottom:8px}
+.project-choice-list{display:flex;flex-wrap:wrap;gap:8px}
+.project-choice-item{position:relative}
+.project-choice-item>button{border:1px solid #9ab6d0;background:#fff;color:#123;border-radius:6px;padding:9px 14px;cursor:pointer;font-size:14px}
+.project-choice-item>button:hover{background:#eef7ff;border-color:#1683d8}
+.project-choice-item.disabled>button{cursor:not-allowed;opacity:.6}
+.project-status{display:block;font-size:11px;color:#777;margin-top:3px}
+.project-arrow{margin-left:10px;font-size:18px}
+.project-choice-menu{display:none;position:absolute;z-index:1000;left:calc(100% + 8px);top:0;min-width:270px;background:#fff;border:1px solid #9ab6d0;border-radius:7px;box-shadow:0 8px 20px rgba(0,0,0,.18);padding:6px}
+.project-choice-item:hover .project-choice-menu,.project-choice-item:focus-within .project-choice-menu{display:block}
+.project-choice-menu a{display:block;padding:7px 9px;color:#075fc1;text-decoration:none;border-radius:4px}
+.project-choice-menu a:hover{background:#eef7ff}
+.project-choice-menu a span{display:block;color:#667;font-size:11px;margin-top:2px}
+@media(max-width:700px){.project-choice-menu{left:0;top:calc(100% + 6px)}}
+</style>
 </head>
 <body>
 
@@ -26,7 +44,7 @@
         本站<u>不会</u>追踪你在游戏内的任何操作。游戏在跨域 iframe 中运行，因此游戏内的点击和按键永远不会传到这里。只有<u>本页面上</u>的操作（点击链接、在留言框输入、切换标签页等）会被记录，每 60 秒打包发送到 GitHub Issues。
         </div>
 
-        <div class="domain-choice-box"><strong>访问地址 / Access URLs:</strong><br>主站（优先）：<a href="https://the-website.plat1num.xyz.ci/">the-website.plat1num.xyz.ci</a><br>主站备用：<a href="https://the-website.plat1num.dpdns.org/">the-website.plat1num.dpdns.org</a><br>镜像：<a href="https://the-website.plat1num-mirror.xyz.ci/">the-website.plat1num-mirror.xyz.ci</a></div>
+        <div class="domain-choice-box"><div class="domain-choice-title">Access URLs</div><div>Primary: <a href="https://the-website.plat1num.xyz.ci/">the-website.plat1num.xyz.ci</a></div><div>Backup: <a href="https://the-website.plat1num.dpdns.org/">the-website.plat1num.dpdns.org</a></div><div>Mirror: <a href="https://the-website.plat1num-mirror.xyz.ci/">the-website.plat1num-mirror.xyz.ci</a></div></div>
         <div class="oauth-box">
         <strong>📦 Hosted on Cloudflare Workers / 托管在 Cloudflare Workers:</strong><br>
         This site has moved to Cloudflare Workers at <code>the-website.plat1num.xyz.ci</code>. Google sign-in is temporarily unavailable; manual login still works.<br>
@@ -53,7 +71,7 @@
         </div>
 
         <div class="link-container">
-            <div id="project-choice-box" class="oauth-box" style="margin-top:10px;"></div>
+            <div id="project-choice-box" style="margin-top:10px;"></div>
             <script>showProjectChoices("project-choice-box");</script>
 
             
