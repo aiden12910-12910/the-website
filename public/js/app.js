@@ -977,3 +977,21 @@ document.addEventListener('keydown', function(e) {
 
 winUpdateDisplay();
 winSetMode('scientific');
+
+
+// Pluton1um project selector / 项目选择器
+window.showProjectChoices = function(containerId) {
+    var container = document.getElementById(containerId);
+    if (!container) return;
+    var projects = [
+        {name:'the-website', label:'The Website', url:'https://the-website.plat1num.xyz.ci/'},
+        {name:'pluton1um', label:'Pluton1um', url:'#', developing:true},
+        {name:'aiden-home', label:'Aiden Home', url:'https://plat1num.xyz.ci/'},
+        {name:'c0balt', label:'C0balt', url:'https://c0balt.plat1num.xyz.ci/'},
+        {name:'titan1um', label:'Titan1um', url:'https://titan1um.plat1num.xyz.ci/'}
+    ];
+    container.innerHTML = '<strong>Projects / 项目</strong><br>' + projects.map(function(project) {
+        if (project.developing) return '<span class="game-link" style="opacity:.6;cursor:not-allowed;">' + project.label + '（开发中 / 暂不可进入）</span>';
+        return '<a class="game-link" target="_blank" rel="noopener" href="' + project.url + '">' + project.label + '</a>';
+    }).join('<br>');
+};
