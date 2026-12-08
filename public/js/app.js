@@ -991,7 +991,7 @@ window.showProjectChoices = function(containerId) {
         {label:'Titan1um', urls:['https://titan1um.plat1num.xyz.ci/','https://titan1um.plat1num.dpdns.org/','https://titan1um.plat1num-mirror.xyz.ci/']}
     ];
     var labels = ['Primary','Backup','Mirror'];
-    container.className = 'project-choice-card';
+    container.className = 'oauth-box project-choice-card';
     container.innerHTML = '<div class="project-choice-title">Projects</div><div class="project-choice-list">' +
         projects.map(function(project) {
             if (project.developing) return '<div class="project-choice-item disabled"><button type="button" disabled>' + project.label + '<span class="project-status">In development</span></button></div>';
