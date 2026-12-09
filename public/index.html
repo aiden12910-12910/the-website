@@ -7,22 +7,6 @@
     <link rel="stylesheet" href="css/style.css">
     <link id="page-icon" rel="shortcut icon" href="image.ico" type="image/x-icon">
 <style>
-.domain-choice-box{line-height:1.7}
-.project-choice-card{box-sizing:border-box}
-.domain-choice-title,.project-choice-title{font-weight:700;font-size:17px;margin-bottom:8px}
-.project-choice-list{display:flex;flex-wrap:wrap;gap:8px}
-.project-choice-item{position:relative}
-.project-choice-item>button{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;padding:9px 14px;cursor:pointer;font-size:14px}
-.project-choice-item>button:hover{background:var(--surface-hover);color:var(--link-hover)}
-.project-choice-item.disabled>button{cursor:not-allowed;opacity:.6}
-.project-status{display:block;font-size:11px;color:var(--text-muted);margin-top:3px}
-.project-arrow{margin-left:10px;font-size:18px}
-.project-choice-menu{display:none;position:absolute;z-index:1000;left:calc(100% + 8px);top:0;min-width:270px;background:var(--surface);border:1px solid var(--border);border-radius:7px;box-shadow:0 8px 20px rgba(0,0,0,.18);padding:6px}
-.project-choice-item:hover .project-choice-menu,.project-choice-item:focus-within .project-choice-menu{display:block}
-.project-choice-menu a{display:block;padding:7px 9px;color:var(--link);text-decoration:none;border-radius:4px}
-.project-choice-menu a:hover{background:var(--surface-hover)}
-.project-choice-menu a span{display:block;color:var(--text-muted);font-size:11px;margin-top:2px}
-@media(max-width:700px){.project-choice-menu{left:0;top:calc(100% + 6px)}}
 </style>
 </head>
 <body>
@@ -44,18 +28,19 @@
         本站<u>不会</u>追踪你在游戏内的任何操作。游戏在跨域 iframe 中运行，因此游戏内的点击和按键永远不会传到这里。只有<u>本页面上</u>的操作（点击链接、在留言框输入、切换标签页等）会被记录，每 60 秒打包发送到 GitHub Issues。
         </div>
 
-        <div class="oauth-box domain-choice-box"><div class="domain-choice-title">Access URLs</div><div>Primary: <a href="https://the-website.plat1num.xyz.ci/">the-website.plat1num.xyz.ci</a></div><div>Backup: <a href="https://the-website.plat1num.dpdns.org/">the-website.plat1num.dpdns.org</a></div><div>Mirror: <a href="https://the-website.plat1num-mirror.xyz.ci/">the-website.plat1num-mirror.xyz.ci</a></div></div>
         <div class="oauth-box">
         <strong>📦 Hosted on Cloudflare Workers / 托管在 Cloudflare Workers:</strong><br>
-        This site has moved to Cloudflare Workers at <code>the-website.plat1num.xyz.ci</code>. Google sign-in is temporarily unavailable; manual login still works.<br>
-        本网站已迁移到 Cloudflare Workers，地址 <code>the-website.plat1num.xyz.ci</code>。Google 登录暂时不可用，手动登录仍然可用。
+        This site has moved to Cloudflare Workers at <code>the-website.plat1num.dpdns.org</code>. Google sign-in is temporarily unavailable; manual login still works.<br>
+        本网站已迁移到 Cloudflare Workers，地址 <code>the-website.plat1num.dpdns.org</code>。Google 登录暂时不可用，手动登录仍然可用。
         </div>
+        
         <div class="migrationbox">
-            <strong>✅ Private Domain & Permanent Migration / 私有域名与永久迁移:</strong><br>
-            I now own a private domain (<code>plat1num.xyz.ci</code>) and have permanently migrated this site away from Vercel to Cloudflare Workers. The Vercel deployment will no longer be updated or restored. All traffic and services are now fully powered by Cloudflare.<br>
-            <strong>说明:</strong><br>
-            我获得了私有域名（<code>plat1num.xyz.ci</code>），并已将本站从 Vercel 永久迁移至 Cloudflare Workers。Vercel 上的部署将不再更新或恢复。现在所有流量和服务均由 Cloudflare 提供支持。
+        <strong>✅ Private Domain & Permanent Migration / 私有域名与永久迁移:</strong><br>
+        I now own a private domain (<code>plat1num.dpdns.org</code>) and have permanently migrated this site away from Vercel to Cloudflare Workers. The Vercel deployment will no longer be updated or restored. All traffic and services are now fully powered by Cloudflare.<br>
+        <strong>说明:</strong><br>
+        我获得了私有域名（<code>plat1num.dpdns.org</code>），并已将本站从 Vercel 永久迁移至 Cloudflare Workers。Vercel 上的部署将不再更新或恢复。现在所有流量和服务均由 Cloudflare 提供支持。
         </div>
+        
         <div id="manual-login-container" style="margin-bottom: 10px; display: none;">
             <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 5px;">Sign in manually (no password): / 手动登录（无需密码）：</div>
             <div style="display: flex; gap: 6px;">
@@ -71,7 +56,7 @@
         </div>
 
         <div class="link-container">
-            <div id="project-choice-box" style="margin-top:10px;"></div>
+            
             
 
             
@@ -104,10 +89,10 @@
                                 Hosting / 托管
                             </h3>
                             <p style="margin: 0 0 10px 0;">
-                                The site is now hosted on Cloudflare Workers at <code>the-website.plat1num.xyz.ci</code>. The old Vercel deployment is paused because the Hobby plan limits were exceeded.
+                                The site is now hosted on Cloudflare Workers at <code>the-website.plat1num.dpdns.org</code>. The old Vercel deployment is paused because the Hobby plan limits were exceeded.
                             </p>
                             <p style="margin: 0; color: var(--text-muted);">
-                                本站现已托管在 Cloudflare Workers，地址 <code>the-website.plat1num.xyz.ci</code>。旧的 Vercel 部署因为超出 Hobby 计划限额被暂停。
+                                本站现已托管在 Cloudflare Workers，地址 <code>the-website.plat1num.dpdns.org</code>。旧的 Vercel 部署因为超出 Hobby 计划限额被暂停。
                             </p>
                         </section>
                         <section style="margin-bottom: 32px;">
@@ -163,8 +148,8 @@ location.reload();</pre>
             <a href="https://gta3-wasm.pages.dev/" target="_blank" class="game-link">#NEW#-&GTA. Grand Theft Auto III · Web assembly tech,do need your oen GTA 3 file(cost money)</a>
             <a href="https://gta-vice-city-wasm.pages.dev/" target="_blank" class="game-link">#NEW#-&GTA. Vice City · Web assembly tech,do need your oen GTA VC file(cost money)</a>
 
-            <a href="https://titan1um.plat1num.xyz.ci/" target="_blank" class="game-link">#NEW. Titan1um · Windows 95 in your browser / Titan1um · 浏览器里的 Win95</a>
-            <a href="https://c0balt.plat1num.xyz.ci/" target="_blank" class="game-link">#NEW. C0balt · TikTok-style HLS video site / C0balt · TikTok 风格 HLS 视频站</a>
+            <a href="https://titan1um.plat1num.dpdns.org/" target="_blank" class="game-link">#NEW. Titan1um · Windows 95 in your browser / Titan1um · 浏览器里的 Win95</a>
+            <a href="https://c0balt.plat1num.dpdns.org/" target="_blank" class="game-link">#NEW. C0balt · TikTok-style HLS video site / C0balt · TikTok 风格 HLS 视频站</a>
             <a onclick="openSiteInside('https://aiden12910-12910.github.io/Eaglercraft/minecraft-github/')" class="game-link">1-1. Minecraft Java 1.5.2 (Very slow on Chromebook — not recommended; it may freeze the system. / 在 Chromebook 上非常慢，不建议使用，可能导致系统卡死。)</a>
             <a onclick="openSiteInside('https://minecraft-free-online.github.io/minecraft-github/')" class="game-link">1-2. Spare link #1 — Minecraft Java 1.5.2 / 备用链接 #1</a>
             <a onclick="openSiteInside('https://eaglercraft.aidenliu2026.workers.dev/minecraft-github/')" class="game-link">1-3. Spare link #2 — Minecraft Java 1.5.2 / 备用链接 #2</a>
@@ -197,11 +182,11 @@ location.reload();</pre>
             <a onclick="openSiteInside('https://geometry-dash-games-unbanned.aidenliu2026.workers.dev/play/geometry-dash-scratch.html')" class="game-link">￥-5. Geometry Dash Scratch</a>
             
             
-            <a href="https://plat1num.xyz.ci/" target="_blank" class="game-link">###. Main Menu on Cloudflare Workers (Main Menu / 主菜单)</a>
-            <a href="https://the-website.plat1num.xyz.ci/" target="_blank" class="game-link">###. This website on Cloudflare Workers (Main site, latest version,my private domain / 主站，最新版本,我的私有域名)</a>
+            <a href="https://plat1num.dpdns.org/" target="_blank" class="game-link">###. Main Menu on Cloudflare Workers (Main Menu / 主菜单)</a>
+            <a href="https://the-website.plat1num.dpdns.org/" target="_blank" class="game-link">###. This website on Cloudflare Workers (Main site, latest version,my private domain / 主站，最新版本,我的私有域名)</a>
             <a href="https://github.com/aiden12910-12910/the-website/" target="_blank" class="game-link">@. My repo on GitHub / 我的 GitHub 仓库</a>
             <a href="https://github.com/aiden12910-12910/the-website/issues" target="_blank" class="game-link">@. Issues on GitHub / GitHub Issues</a>
-            <a href="https://the-website.plat1num.xyz.ci/License/LICENSE.txt" target="_blank" class="game-link">MIT License / MIT 许可证</a>
+            <a href="https://the-website.plat1num.dpdns.org/License/LICENSE.txt" target="_blank" class="game-link">MIT License / MIT 许可证</a>
 
             <span id="issueTrigger" class="game-link" style="display: none; cursor: pointer; text-decoration: underline;" onclick="document.getElementById('issueModal').style.display='flex'">Leave an Issue / Comment / 留言或反馈</span>
             <div id="issueModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); z-index: 9999; align-items: center; justify-content: center;" onclick="if(event.target===this) this.style.display='none'">
@@ -432,7 +417,6 @@ location.reload();</pre>
 </div>
 
 <script src="js/app.js"></script>
-<script>showProjectChoices("project-choice-box");</script>
 
 <div id="dev-panel">
     <span class="dev-close" onclick="document.getElementById('dev-panel').style.display='none'">&times;</span>

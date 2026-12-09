@@ -6,19 +6,19 @@ A collection of unblocked games, with a calculator on the front page that unlock
 
 ## 官方访问地址
 
-- 主站（优先）：https://the-website.plat1num.xyz.ci/
+- 主站（优先）：https://the-website.plat1num.dpdns.org/
 - 主站备用：https://the-website.plat1num.dpdns.org/
 - 镜像站：https://the-website.plat1num-mirror.xyz.ci/
 
 
 The site is now hosted on **Cloudflare Workers** at:
-https://the-website.plat1num.xyz.ci/
+https://the-website.plat1num.dpdns.org/
 
 text
 
 The old Vercel deployment is paused because the Hobby plan limits were exceeded. Google sign-in has been removed; manual login still works.
 
-本网站现已托管在 **Cloudflare Workers**，地址是 `https://the-website.plat1num.xyz.ci/`。旧的 Vercel 部署因为超出 Hobby 计划限额被暂停。Google 登录已移除，手动登录仍然可用。
+本网站现已托管在 **Cloudflare Workers**，地址是 `https://the-website.plat1num.dpdns.org/`。旧的 Vercel 部署因为超出 Hobby 计划限额被暂停。Google 登录已移除，手动登录仍然可用。
 
 ## Password / 密码
 
@@ -107,7 +107,7 @@ Paste a GitHub PAT with Contents: Read and write and Actions: Write.
 powershell
 npx wrangler deploy
 ```
-4. Bind a custom domain: Cloudflare Dashboard → Workers & Pages → the-website → Settings → Domains & Routes → Add → Custom Domain → the-website.plat1num.xyz.ci.
+4. Bind a custom domain: Cloudflare Dashboard → Workers & Pages → the-website → Settings → Domains & Routes → Add → Custom Domain → the-website.plat1num.dpdns.org.
 ### Other / 其它
 **GitHub 65536-character limit / GitHub 65536 字符上限**
 - GitHub issue bodies have a hard limit of 65,536 characters. The site truncates log bundles at 60,000 characters and appends [TRUNCATED] before sending, so submissions won't fail with a 422.
