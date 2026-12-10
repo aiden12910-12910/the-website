@@ -88,6 +88,23 @@ All front-end JS is merged into `public/js/app.js`. The API logic lives in `src/
 | `/api/log-issue` | POST | Create a GitHub Issue with logs / comments / 写 GitHub Issue（日志或留言） |
 | `/api/trigger-clear-issues` | POST | Developer-only, trigger `clear-issues` workflow / 仅开发者，触发清理 Issue 的 workflow |
 
+## Managed website content / 动态内容管理
+
+The main page keeps its complex How to Use, Issues, and More Info markup in `public/index.html`, but the following content is loaded from the separate `the-website-dev` Worker and its `CONTENT_KV` namespace:
+
+- Announcements
+- Promotion cards
+- Game links
+- Navigation links
+
+The loader is `public/js/site-content.js`. It requests the public read-only endpoint:
+
+`https://the-website-dev.plat1num.dpdns.org/api/public-content`
+
+The admin Worker protects writes behind the GitHub developer session. The public endpoint only supports GET/OPTIONS and returns a limited allowlist of public fields. Complex HTML modules stay in the main site's HTML; their order is controlled by `settings.layout` in the managed content.
+
+**Deployment order:** deploy the updated `the-website-dev` Worker first, sign in to the admin, use **Import original site content**, review the imported records, and click **Save to Worker**. Only then deploy this main-site integration. If the KV import has not been saved, the dynamic content areas will be empty.
+
 ## Deploy / 部署
 
 1. Install Node.js 18+ and Wrangler:
