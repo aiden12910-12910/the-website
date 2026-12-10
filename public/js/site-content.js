@@ -117,7 +117,7 @@
         if (!Number.isFinite(bo)) bo = Number(b.id) || 0;
         return ao - bo;
       });
-      renderAnnouncements(document.getElementById('managed-announcements'), items.filter(function (x) { return x.type === 'announcement'; }));
+      renderAnnouncements(document.getElementById('managed-announcements'), items.filter(function (x) { return x.type === 'announcement' || (x.type === 'box' && !x.url); }));
       renderPromos(document.getElementById('managed-promo'), items.filter(function (x) { return x.type === 'promo'; }));
       renderLinks(document.getElementById('managed-links'), items.filter(function (x) { return x.type === 'link' || (x.type === 'box' && x.url); }), false);
       renderLinks(document.getElementById('managed-navigation'), items.filter(function (x) { return x.type === 'nav'; }), true);
