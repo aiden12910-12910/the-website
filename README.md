@@ -88,18 +88,6 @@ All front-end JS is merged into `public/js/app.js`. The API logic lives in `src/
 | `/api/log-issue` | POST | Create a GitHub Issue with logs / comments / 写 GitHub Issue（日志或留言） |
 | `/api/trigger-clear-issues` | POST | Developer-only, trigger `clear-issues` workflow / 仅开发者，触发清理 Issue 的 workflow |
 
-## Managed website content / 动态内容管理
-
-The main repository is the single source of truth for managed website content:
-- JSON file: `public/content.json` (served by the main site as `/content.json`).
-- Loader: `public/js/site-content.js`.
-- The main HTML reads this local JSON directly and renders announcements, promotion cards, game links, and navigation.
-- Complex How to Use, Issues, and More Info HTML stays in `public/index.html`; module order remains configurable through `settings.layout`.
-
-The main site does **not** call the `the-website-dev` Worker to display content. If the Dev admin is unavailable, the main site continues to load its own JSON.
-
-The separate `the-website-dev` admin uses GitHub OAuth to verify an allowlisted developer, then uses its own server-side fine-grained token to update only `public/content.json` in this repository. This token is separate from the existing main-site Worker token used for Issues and the existing Dev Mode Action control. Do not replace the existing main-site token when configuring the Dev admin.
-
 ## Deploy / 部署
 
 1. Install Node.js 18+ and Wrangler:
