@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var CONTENT_API = 'https://the-website-dev.plat1num.dpdns.org/api/public-content';
+  var CONTENT_JSON = './content.json';
   var DEFAULT_ORDER = ['announcements', 'instructions', 'promo', 'links', 'issues', 'moreInfo', 'navigation'];
 
   function makeText(tag, text, className) {
@@ -105,7 +105,7 @@
     var root = document.getElementById('managed-layout-root');
     if (!root) return;
     try {
-      var response = await fetch(CONTENT_API, { method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store' });
+      var response = await fetch(CONTENT_JSON, { method: 'GET', cache: 'no-store' });
       if (!response.ok) throw new Error('Content API returned HTTP ' + response.status);
       var data = await response.json();
       if (!data || !Array.isArray(data.items)) throw new Error('Invalid content response');

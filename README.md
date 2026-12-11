@@ -90,20 +90,15 @@ All front-end JS is merged into `public/js/app.js`. The API logic lives in `src/
 
 ## Managed website content / 动态内容管理
 
-The main page keeps its complex How to Use, Issues, and More Info markup in `public/index.html`, but the following content is loaded from the separate `the-website-dev` Worker and its `CONTENT_KV` namespace:
+The main repository is the single source of truth for managed website content:
+- JSON file: `public/content.json` (served by the main site as `/content.json`).
+- Loader: `public/js/site-content.js`.
+- The main HTML reads this local JSON directly and renders announcements, promotion cards, game links, and navigation.
+- Complex How to Use, Issues, and More Info HTML stays in `public/index.html`; module order remains configurable through `settings.layout`.
 
-- Announcements
-- Promotion cards
-- Game links
-- Navigation links
+The main site does **not** call the `the-website-dev` Worker to display content. If the Dev admin is unavailable, the main site continues to load its own JSON.
 
-The loader is `public/js/site-content.js`. It requests the public read-only endpoint:
-
-`https://the-website-dev.plat1num.dpdns.org/api/public-content`
-
-The admin Worker protects writes behind the GitHub developer session. The public endpoint only supports GET/OPTIONS and returns a limited allowlist of public fields. Complex HTML modules stay in the main site's HTML; their order is controlled by `settings.layout` in the managed content.
-
-**Deployment order:** deploy the updated `the-website-dev` Worker first, sign in to the admin, use **Import original site content**, review the imported records, and click **Save to Worker**. Only then deploy this main-site integration. If the KV import has not been saved, the dynamic content areas will be empty.
+The separate `the-website-dev` admin uses GitHub OAuth to verify an allowlisted developer, then uses its own server-side fine-grained token to update only `public/content.json` in this repository. This token is separate from the existing main-site Worker token used for Issues and the existing Dev Mode Action control. Do not replace the existing main-site token when configuring the Dev admin.
 
 ## Deploy / 部署
 
