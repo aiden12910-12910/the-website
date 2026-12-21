@@ -6,9 +6,8 @@ A collection of unblocked games, with a calculator on the front page that unlock
 
 ## 官方访问地址
 
-- 主站（优先）：https://the-website.plat1num.dpdns.org/
-- 主站备用：https://the-website.plat1num.dpdns.org/
-- 镜像站：https://the-website.plat1num-mirror.xyz.ci/
+- 主站：https://the-website.plat1num.dpdns.org/
+
 
 
 The site is now hosted on **Cloudflare Workers** at:
