@@ -83,6 +83,16 @@ async function handleCheckEmail(request, env) {
   }
 }
 
+async function isIssueReportsEnabled(env) {
+  const res = await fetch(`${API_BASE}/repos/${REPO}/contents/issue-reports.json`, {
+    headers: ghHeaders(env)
+  });
+  if (!res.ok) throw new Error('Failed to read issue-reports.json');
+  const data = await res.json();
+  const config = JSON.parse(b64ToUtf8(data.content));
+  return config.enabled === true;
+}
+
 async function handleLogIssue(request, env) {
   let body;
   try { body = await request.json(); } catch (e) { return jsonResponse({ error: 'Invalid JSON' }, 400); }
@@ -96,6 +106,14 @@ async function handleLogIssue(request, env) {
     return jsonResponse({ error: 'Missing title or body' }, 400);
   }
   if (!env.MY_GITHUB_TOKEN) return jsonResponse({ error: 'Token not configured' }, 500);
+
+  try {
+    if (!(await isIssueReportsEnabled(env))) {
+      return jsonResponse({ error: 'Issue reports are currently disabled' }, 503);
+    }
+  } catch (err) {
+    return jsonResponse({ error: 'Unable to verify issue report status; submissions are blocked', details: err.message }, 503);
+  }
 
   const labelsByType = {
     log: ['User-Log'],
