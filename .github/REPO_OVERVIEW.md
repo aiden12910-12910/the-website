@@ -20,7 +20,7 @@
 - `License/`：许可证文件。
 
 ## 核心逻辑
-- `public/js/app.js`：主题切换、临时/手动登录会话（localStorage）、设备指纹与操作日志采集、每 60 秒打包发送日志、开发者模式面板与页面交互逻辑。
+- `public/js/app.js`：主题切换、临时/手动登录会话（localStorage）、设备指纹与操作日志采集、每 120 秒打包发送日志、开发者模式面板与页面交互逻辑。
 - `src/index.js`：提供 API
   - `POST /api/check-email`：校验邮箱格式与身份（developer/user），未知邮箱会自动写入 `public/js/allowed-emails.json` 的 `users`。
   - `POST /api/log-issue`：在 `issue-reports.json` 开启时创建 GitHub Issue（日志/留言/错误等），并按类型打标签。
@@ -33,12 +33,12 @@
 - 静态资源由 `wrangler.jsonc` 的 `assets.directory = ./public` 提供，Worker 入口为 `src/index.js`。
 
 ## 自动化工作流
-- `.github/workflows/pullfrog.yml`：手动触发运行 Pullfrog agent（`workflow_dispatch`）。
+- `.github/workflows/pullfrog.yml`：手动触发运行 Pullfrog agent（`workflow_dispatch`）；带防御性条件，若在 Issue/评论等事件上下文中运行且内容不包含 `@pullfrog` 则不执行。
 - `.github/workflows/clear-issues.yml`：在 Issue 事件、定时任务、手动触发或 `repository_dispatch`（`clear-issues`）时，关闭带 `User-Log` 标签的开放 Issue（跳过 PR）。
 - `.github/workflows/toggle-issue-reports.yml`：手动切换 `issue-reports.json` 的 `enabled` 状态并提交到当前分支。
-- `.github/workflows/update-repo-overview.yml`：按周定时或手动触发；用 `PAT_TOKEN` 在带 `repo-overview` 标签的追踪 Issue 下追加/创建指令，让 Pullfrog 更新本概览。
+- `.github/workflows/update-repo-overview.yml`：按周定时或手动触发；用 `PAT_TOKEN` 在带 `repo-overview` 标签的追踪 Issue 下追加/创建指令，让 Pullfrog 更新本概览。带防御性条件，若在 Issue/评论等事件上下文中运行且内容不包含 `@pullfrog` 则不执行。
 
 ## 当前状态（基于最新代码）
 - 仓库采用 Cloudflare Workers 架构（`src/index.js` + `public/` 静态资源），不再使用旧版根目录 `index.html` / `convert.py` / `upload.py` 结构。
-- 前端支持手动邮箱登录（无密码、会话级）、60 秒日志打包上报（超 60000 字符会截断并追加 `[TRUNCATED]`）、开发者模式与留言/错误上报。
+- 前端支持手动邮箱登录（无密码、会话级）、120 秒日志打包上报（超 60000 字符会截断并追加 `[TRUNCATED]`）、开发者模式与留言/错误上报。
 - Issue 上报受 `issue-reports.json` 的 `enabled` 开关控制；当前仓库配置为 `enabled: false`（可通过 `Toggle Issue Reports` workflow 切换）。

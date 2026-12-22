@@ -124,7 +124,7 @@
       if (cachedID.indexOf('g-') === 0) window.currentUserRole = 'google';
       isInitialized = true;
       addLog('Page Load (cached)', { page: window.location.href });
-      logInterval = setInterval(sendLog, 60000);
+      logInterval = setInterval(sendLog, 120000);
       if (cachedID.indexOf('g-') === 0 || cachedID.indexOf('m-') === 0 || cachedID.indexOf('dev-') === 0) {
         if (window.hideLoginUI) window.hideLoginUI();
       } else {
@@ -146,7 +146,7 @@
     writeStored(STORAGE_KEY_ID, userID);
     writeStored(STORAGE_KEY_TS, String(Date.now()));
     addLog('Unlock Secret Zone (temp)', { page: window.location.href });
-    logInterval = setInterval(sendLog, 60000);
+    logInterval = setInterval(sendLog, 120000);
     var manualContainer = document.getElementById('manual-login-container');
     if (manualContainer) manualContainer.style.display = 'block';
   };
