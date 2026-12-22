@@ -28,13 +28,7 @@ jobs:
             const repo = context.repo.repo;
             const label = 'repo-overview';
 
-            const body = `@pullfrog 请先读 .github/REPO_OVERVIEW.md（如果存在），结合你已记录的仓库 Learnings，根据当前最新代码更新这个文件。只修改 .github/REPO_OVERVIEW.md 并开 PR。
-
-分支与 PR 策略：
-- 小改动（仅修正事实、文案、单文件小范围调整）：如果当前已有 Pullfrog 的工作分支/PR，直接推送到该分支并更新同一个 PR；否则创建/更新 PR。
-- 大改动（多文件、结构变化、需要测试验证）：不要推到已有 PR 分支，从默认分支新建 pullfrog/<task-name> 分支，提交后开新 PR。
-- 永远不要直接推送到 main 或受保护分支。
-- PR 描述说明改了什么、为什么改。`;
+            const body = `@pullfrog 请先读 .github/REPO_OVERVIEW.md（如果存在），结合你已记录的仓库 Learnings，根据当前最新代码更新这个文件。只修改 .github/REPO_OVERVIEW.md 并开 PR。分支与 PR 策略：- 小改动（仅修正事实、文案、单文件小范围调整）：如果当前已有 Pullfrog 的工作分支/PR，直接推送到该分支并更新同一个 PR；否则创建/更新 PR。- 大改动（多文件、结构变化、需要测试验证）：不要推到已有 PR 分支，从默认分支新建 pullfrog/<task-name> 分支，提交后开新 PR。- 永远不要直接推送到 main 或受保护分支。- PR 描述说明改了什么、为什么改。`;
 
             const { data: issues } = await github.rest.issues.listForRepo({
               owner,
