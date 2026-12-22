@@ -1,6 +1,8 @@
 name: Clear GitHub Issues
 
 on:
+  issues:
+    types: [opened, labeled, reopened]
   schedule:
     - cron: '0 0 * * *'
     - cron: '0 12 * * *'
@@ -11,17 +13,18 @@ on:
 jobs:
   clear-issues:
     runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      contents: read
     steps:
-      - name: Delete User-Log Issues Only
+      - name: Close User-Log Issues Only
         uses: actions/github-script@v7
         with:
           script: |
             const owner = context.repo.owner;
             const repo = context.repo.repo;
 
-            console.log('欢迎使用🚀 开始执行清理 User-Log Issues 任务...');
-
-            let deletedIssues = [];
+            console.log('🚀 开始检查并关闭 User-Log Issues...');
 
             const issues = await github.rest.issues.listForRepo({
               owner,
@@ -32,15 +35,20 @@ jobs:
             });
 
             if (issues.data.length === 0) {
-              console.log('✅ 没有需要删除的 User-Log issues');
+              console.log('✅ 没有需要关闭的 User-Log issues');
               return;
             }
 
-            console.log('📋 即将删除的 User-Log issues:');
+            const closedIssues = [];
+
+            console.log('📋 即将关闭的 User-Log issues:');
             console.log('| # | Title | Author | Created At |');
             console.log('|---|---|---|---|');
 
             for (const issue of issues.data) {
+              // listForRepo 会返回 PR，需过滤掉
+              if (issue.pull_request) continue;
+
               const createdAt = new Date(issue.created_at).toLocaleString('zh-CN', {
                 year: 'numeric',
                 month: '2-digit',
@@ -58,7 +66,7 @@ jobs:
                 state: 'closed',
               });
 
-              deletedIssues.push({
+              closedIssues.push({
                 number: issue.number,
                 title: issue.title,
                 author: issue.user.login,
@@ -66,5 +74,5 @@ jobs:
               });
             }
 
-            console.log('\n✅ 删除完成！');
-            console.log(`共删除 ${deletedIssues.length} 个 User-Log issues`);
+            console.log('\n✅ 关闭完成！');
+            console.log(`共关闭 ${closedIssues.length} 个 User-Log issues`);
