@@ -3,8 +3,14 @@ name: Auto Update Repo Overview via Pullfrog
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - '.github/REPO_OVERVIEW.md'
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'wrangler.jsonc'
+      - 'wrangler.toml'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'README.md'
   workflow_dispatch:
 
 permissions:
@@ -24,6 +30,14 @@ jobs:
         with:
           github-token: ${{ secrets.PAT_TOKEN }}
           script: |
+            const actor = context.actor;
+            const botLogins = ['pullfrog[bot]', 'github-actions[bot]', 'dependabot[bot]'];
+
+            if (botLogins.includes(actor)) {
+              console.log(`Skipping: triggered by bot ${actor}, to prevent loop.`);
+              return;
+            }
+
             const owner = context.repo.owner;
             const repo = context.repo.repo;
             const label = 'repo-overview';
