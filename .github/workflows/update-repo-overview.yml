@@ -1,17 +1,9 @@
 name: Auto Update Repo Overview via Pullfrog
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'public/**'
-      - 'wrangler.jsonc'
-      - 'wrangler.toml'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'README.md'
   workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * 0'   # 每周一次，按需改
 
 permissions:
   contents: read
