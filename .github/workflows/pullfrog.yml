@@ -16,6 +16,15 @@ permissions:
 
 jobs:
   pullfrog:
+    if: >-
+      ${{
+        github.event_name == 'workflow_dispatch' ||
+        github.event_name == 'schedule' ||
+        contains(github.event.issue.body || '', '@pullfrog') ||
+        contains(github.event.comment.body || '', '@pullfrog') ||
+        contains(github.event.pull_request.body || '', '@pullfrog') ||
+        contains(github.event.review.body || '', '@pullfrog')
+      }}
     runs-on: ubuntu-latest
     permissions:
       id-token: write
