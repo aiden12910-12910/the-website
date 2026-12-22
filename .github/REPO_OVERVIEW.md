@@ -33,11 +33,12 @@
 - 静态资源由 `wrangler.jsonc` 的 `assets.directory = ./public` 提供，Worker 入口为 `src/index.js`。
 
 ## 自动化工作流
-- `.github/workflows/pullfrog.yml`：运行 Pullfrog agent（手动触发）。
-- `.github/workflows/clear-issues.yml`：按计划/事件关闭带 `User-Log` 标签的开放 Issue。
-- `.github/workflows/toggle-issue-reports.yml`：手动切换 `issue-reports.json` 的 `enabled` 状态。
-- `.github/workflows/update-repo-overview.yml`：在 `main` 更新（忽略本文件自身变更）或手动触发时，提醒 Pullfrog 刷新本概览。
+- `.github/workflows/pullfrog.yml`：手动触发运行 Pullfrog agent（`workflow_dispatch`）。
+- `.github/workflows/clear-issues.yml`：在 Issue 事件、定时任务、手动触发或 `repository_dispatch`（`clear-issues`）时，关闭带 `User-Log` 标签的开放 Issue（跳过 PR）。
+- `.github/workflows/toggle-issue-reports.yml`：手动切换 `issue-reports.json` 的 `enabled` 状态并提交到当前分支。
+- `.github/workflows/update-repo-overview.yml`：按周定时或手动触发；用 `PAT_TOKEN` 在带 `repo-overview` 标签的追踪 Issue 下追加/创建指令，让 Pullfrog 更新本概览。
 
-## 最近更新
-- 仓库已迁移为 Cloudflare Workers 架构（`src/index.js` + `public/` 静态资源），不再使用旧版根目录 `index.html` / `convert.py` / `upload.py` 结构。
-- 当前代码包含手动邮箱登录、Issue 上报开关（`issue-reports.json`）与日志/留言上报到 GitHub Issues 的流程。
+## 当前状态（基于最新代码）
+- 仓库采用 Cloudflare Workers 架构（`src/index.js` + `public/` 静态资源），不再使用旧版根目录 `index.html` / `convert.py` / `upload.py` 结构。
+- 前端支持手动邮箱登录（无密码、会话级）、60 秒日志打包上报（超 60000 字符会截断并追加 `[TRUNCATED]`）、开发者模式与留言/错误上报。
+- Issue 上报受 `issue-reports.json` 的 `enabled` 开关控制；当前仓库配置为 `enabled: false`（可通过 `Toggle Issue Reports` workflow 切换）。
