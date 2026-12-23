@@ -43,11 +43,26 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Run scheduled audit using shared JSON policy
+      - name: Read shared JSON policy
+        if: steps.localtime.outputs.run == 'true'
+        id: policy
+        shell: bash
+        run: |
+          {
+            echo 'json<<PULLFROG_POLICY_EOF'
+            cat .github/pullfrog/policy.json
+            echo 'PULLFROG_POLICY_EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Run scheduled repository audit
         if: steps.localtime.outputs.run == 'true'
         uses: pullfrog/pullfrog@v0
         with:
-          prompt_file: .github/pullfrog/policy.json
+          prompt: |
+            Perform the scheduled full-repository audit described in the shared policy JSON below. Inspect current source code, configuration, every README, and repository memory. Repair only confirmed bugs within authorized marked areas, and update documentation only within authorized marked areas. Apply the small-change versus large-change policy. Never push to the default branch, merge, or deploy.
+
+            Shared repository policy JSON:
+            ${{ steps.policy.outputs.json }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
