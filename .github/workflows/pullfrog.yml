@@ -3,10 +3,15 @@ name: Pullfrog
 run-name: ${{ inputs.name || github.workflow }}
 
 # Pullfrog's GitHub App dispatches this workflow for configured mentions.
-# Keep other automations disabled in the Pullfrog repository console.
+# Disable PR reviews, review replies, CI automations, and non-issue automations
+# in the Pullfrog repository console; enable issue mentions only.
 on:
   workflow_dispatch:
     inputs:
+      prompt:
+        type: string
+        description: Issue mention prompt supplied by Pullfrog
+        required: false
       name:
         type: string
         description: Run name
@@ -28,12 +33,28 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Run Pullfrog with the shared JSON policy
+      - name: Read shared JSON policy
+        id: policy
+        shell: bash
+        run: |
+          {
+            echo 'json<<PULLFROG_POLICY_EOF'
+            cat .github/pullfrog/policy.json
+            echo 'PULLFROG_POLICY_EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Run Pullfrog with issue prompt and shared JSON policy
         uses: pullfrog/pullfrog@v0
         with:
-          prompt_file: .github/pullfrog/policy.json
+          prompt: |
+            Handle the current GitHub issue request below. Apply the repository policy JSON as binding instructions.
+
+            Issue request:
+            ${{ inputs.prompt }}
+
+            Shared repository policy JSON:
+            ${{ steps.policy.outputs.json }}
         env:
-          # Configure only the provider credentials actually used by this repository.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
