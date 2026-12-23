@@ -91,7 +91,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p /tmp/pullfrog-npm-debug
-          LOG="$(find /home/runner/.npm/_logs -maxdepth 1 -type f -name '*-debug-0.log' -printf '%T@ %p\\n' 2>/dev/null | sort -nr | head -n 1 | cut -d' ' -f2-)"
+          LOG="$(find /home/runner/.npm/_logs -maxdepth 1 -type f -name '*-debug-0.log' -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n 1 | cut -d' ' -f2-)"
           if [ -n "$LOG" ] && [ -f "$LOG" ]; then
             cp "$LOG" /tmp/pullfrog-npm-debug/npm-debug.log
             echo "Collected the newest npm debug log."
