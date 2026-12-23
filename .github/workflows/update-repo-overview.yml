@@ -85,3 +85,25 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+
+      - name: Collect npm debug log
+        if: always() && steps.localtime.outputs.run == 'true'
+        shell: bash
+        run: |
+          mkdir -p /tmp/pullfrog-npm-debug
+          LOG="$(find /home/runner/.npm/_logs -maxdepth 1 -type f -name '*-debug-0.log' -printf '%T@ %p\\n' 2>/dev/null | sort -nr | head -n 1 | cut -d' ' -f2-)"
+          if [ -n "$LOG" ] && [ -f "$LOG" ]; then
+            cp "$LOG" /tmp/pullfrog-npm-debug/npm-debug.log
+            echo "Collected the newest npm debug log."
+          else
+            echo "No npm debug log was found."
+          fi
+
+      - name: Upload npm debug log
+        if: always() && steps.localtime.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pullfrog-npm-debug-log
+          path: /tmp/pullfrog-npm-debug/npm-debug.log
+          if-no-files-found: warn
+          retention-days: 1
