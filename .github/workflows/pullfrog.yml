@@ -26,6 +26,12 @@ jobs:
       id-token: write
       contents: read
     steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
       - name: Run Pullfrog
         uses: pullfrog/pullfrog@v0
         with:
