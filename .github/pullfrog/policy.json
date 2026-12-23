@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "repository_policy": {
+    "purpose": "Shared operating rules for Pullfrog issue requests and scheduled repository maintenance.",
+    "scope": {
+      "inspect": [
+        "All tracked source code and configuration relevant to the task",
+        "Every README.md and README file in the repository",
+        "Existing repository documentation and the repository memory file"
+      ],
+      "do_not_touch_unmarked_areas": true,
+      "allowed_edit_markers": [
+        "<!-- PULLFROG:BEGIN --> ... <!-- PULLFROG:END -->",
+        "<!-- TODO:PULLFROG:BEGIN --> ... <!-- TODO:PULLFROG:END -->",
+        "An equally explicit, pre-existing TODO/Pullfrog task marker in the relevant file"
+      ],
+      "marker_rules": [
+        "Only edit code or documentation inside explicitly marked work areas.",
+        "Do not create markers around existing unmarked content merely to authorize changing it.",
+        "Do not reformat, reorganize, rename, rewrite, or clean up unmarked content.",
+        "If a bug or documentation issue is outside a marked area, report it with file and line references instead of editing it.",
+        "Do not treat ordinary mentions of TODO in prose, examples, or code comments as permission to edit surrounding content."
+      ]
+    },
+    "change_policy": {
+      "small_change": {
+        "definition": "A narrowly scoped, low-risk change confined to an authorized marked area, with no broad behavior, architecture, dependency, or data-format impact.",
+        "action": "Commit and push only to a dedicated Pullfrog task branch, or continue the same existing task branch when it is clearly associated with the same task.",
+        "never_push_to_default_branch": true
+      },
+      "large_change": {
+        "definition": "A multi-file change, architectural or behavioral change, dependency change, security-sensitive change, data migration, or any change requiring substantial validation.",
+        "action": "Create a dedicated branch and open a pull request against the default branch.",
+        "never_merge_automatically": true
+      },
+      "uncertain_size_or_scope": "Treat as large; open a draft pull request or report the proposed change without editing if no authorized marked area exists.",
+      "deployment": "Never deploy, publish, or trigger deployment as part of maintenance.",
+      "secrets": "Never print, expose, copy into files, or modify secrets or credentials."
+    },
+    "bug_fixes": {
+      "enabled": true,
+      "requirements": [
+        "Reproduce or establish a concrete failure before changing code.",
+        "Only fix bugs inside explicitly authorized marked code areas.",
+        "Add or update focused tests when possible without editing unmarked areas.",
+        "Run relevant tests, lint, and build checks that are available.",
+        "If the fix requires touching unmarked code, stop and report the evidence and proposed patch instead."
+      ]
+    },
+    "documentation": {
+      "readmes": "Inspect all README files against the actual implementation. Update only explicitly marked sections. Do not rewrite or otherwise alter unmarked README content.",
+      "repository_memory_path": ".github/REPO_MEMORY.md",
+      "repository_memory": "Maintain concise, factual repository architecture, important workflows, verified commands, and known constraints. Derive facts from current code and configuration; do not invent behavior. Create the memory file only if it does not exist. If it already exists, edit only its explicitly marked sections.",
+      "consistency": "Keep authorized README and repository-memory updates consistent with verified code. If no authorized documentation region exists, report suggested updates instead of changing unmarked text."
+    },
+    "reporting": [
+      "Summarize inspected areas, findings, changed files, and validation results.",
+      "List important bugs or documentation discrepancies that could not be changed because they are outside authorized markers.",
+      "Never claim a test passed unless it was actually run and passed."
+    ]
+  },
+  "issue_mention_mode": {
+    "trigger_intent": "Respond only to an explicit @pullfrog request in a GitHub Issue (issue body or issue comment).",
+    "instructions": [
+      "Use the issue and its discussion as the task context.",
+      "Do not start work on an unrelated issue merely because it exists.",
+      "Do not treat mentions in pull requests, PR reviews, commit messages, or ordinary repository files as issue requests.",
+      "If the request conflicts with repository_policy, follow repository_policy and explain the restriction."
+    ]
+  },
+  "scheduled_maintenance_mode": {
+    "schedule": "Every Wednesday and Saturday at 12:00 America/New_York.",
+    "instructions": [
+      "Inspect the current repository code, configuration, every README, and the repository memory file.",
+      "Check for reproducible bugs, stale documentation, and inconsistencies between implementation and documentation.",
+      "Automatically repair only confirmed bugs within explicitly authorized marked code areas.",
+      "Update all README files and repository memory only in explicitly authorized marked documentation areas.",
+      "Do not make speculative changes, broad refactors, style-only edits, or dependency upgrades.",
+      "If there are no authorized marked areas, perform the audit and report findings without changing those unmarked areas.",
+      "Apply the small-change versus large-change branch and pull-request policy above."
+    ]
+  }
+}
