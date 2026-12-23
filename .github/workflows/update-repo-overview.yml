@@ -1,73 +1,66 @@
-name: Auto Update Repo Overview via Pullfrog
+name: Scheduled Repository Audit and Documentation
 
 on:
-  workflow_dispatch:
   schedule:
-    - cron: '0 14 * * 0'   # 每周一次，按需改
+    # Boston noon is 17:00 UTC in EST and 16:00 UTC in EDT.
+    # Both slots are checked; the timezone gate below allows exactly one run.
+    - cron: '0 16 * * 3,6'
+    - cron: '0 17 * * 3,6'
 
 permissions:
   contents: read
-  issues: write
 
 concurrency:
-  group: repo-overview-pullfrog
-  cancel-in-progress: true
+  group: scheduled-repository-audit
+  cancel-in-progress: false
 
 jobs:
-  trigger-pullfrog:
-    if: >-
-      ${{
-        github.event_name == 'workflow_dispatch' ||
-        github.event_name == 'schedule' ||
-        contains(github.event.issue.body || '', '@pullfrog') ||
-        contains(github.event.comment.body || '', '@pullfrog') ||
-        contains(github.event.pull_request.body || '', '@pullfrog') ||
-        contains(github.event.review.body || '', '@pullfrog')
-      }}
+  audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Pullfrog to update overview
-        uses: actions/github-script@v7
+      - name: Check Boston local schedule
+        id: localtime
+        shell: bash
+        run: |
+          node <<'NODE'
+          const parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'America/New_York',
+            weekday: 'short',
+            hour: '2-digit',
+            hourCycle: 'h23'
+          }).formatToParts(new Date());
+          const value = Object.fromEntries(parts.map(p => [p.type, p.value]));
+          const allowedDay = value.weekday === 'Wed' || value.weekday === 'Sat';
+          const shouldRun = allowedDay && value.hour === '12';
+          require('fs').appendFileSync(process.env.GITHUB_OUTPUT, `run=${shouldRun}\nlocal=${value.weekday} ${value.hour}:00 America/New_York\n`);
+          console.log(`Local schedule check: ${value.weekday} ${value.hour}:00 America/New_York; run=${shouldRun}`);
+          NODE
+
+      - name: Checkout repository
+        if: steps.localtime.outputs.run == 'true'
+        uses: actions/checkout@v6
         with:
-          github-token: ${{ secrets.PAT_TOKEN }}
-          script: |
-            const actor = context.actor;
-            const botLogins = ['pullfrog[bot]', 'github-actions[bot]', 'dependabot[bot]'];
+          fetch-depth: 0
+          persist-credentials: false
 
-            if (botLogins.includes(actor)) {
-              console.log(`Skipping: triggered by bot ${actor}, to prevent loop.`);
-              return;
-            }
-
-            const owner = context.repo.owner;
-            const repo = context.repo.repo;
-            const label = 'repo-overview';
-
-            const body = `@pullfrog 请先读 .github/REPO_OVERVIEW.md（如果存在），结合你已记录的仓库 Learnings，根据当前最新代码更新这个文件。只修改 .github/REPO_OVERVIEW.md 并开 PR。分支与 PR 策略：- 小改动（仅修正事实、文案、单文件小范围调整）：如果当前已有 Pullfrog 的工作分支/PR，直接推送到该分支并更新同一个 PR；否则创建/更新 PR。- 大改动（多文件、结构变化、需要测试验证）：不要推到已有 PR 分支，从默认分支新建 pullfrog/<task-name> 分支，提交后开新 PR。- 永远不要直接推送到 main 或受保护分支。- PR 描述说明改了什么、为什么改。`;
-
-            const { data: issues } = await github.rest.issues.listForRepo({
-              owner,
-              repo,
-              state: 'open',
-              labels: label,
-              per_page: 10
-            });
-
-            if (issues.length > 0) {
-              await github.rest.issues.createComment({
-                owner,
-                repo,
-                issue_number: issues[0].number,
-                body
-              });
-              console.log(`已在 #${issues[0].number} 追加 Pullfrog 指令`);
-            } else {
-              await github.rest.issues.create({
-                owner,
-                repo,
-                title: 'Auto Update Repo Overview',
-                body,
-                labels: [label]
-              });
-              console.log('已创建新的 Repo Overview 追踪 Issue');
-            }
+      - name: Run scheduled audit using shared JSON policy
+        if: steps.localtime.outputs.run == 'true'
+        uses: pullfrog/pullfrog@v0
+        with:
+          prompt_file: .github/pullfrog/policy.json
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          MOONSHOT_API_KEY: ${{ secrets.MOONSHOT_API_KEY }}
+          KIMI_API_KEY: ${{ secrets.KIMI_API_KEY }}
+          META_MODEL_API_KEY: ${{ secrets.META_MODEL_API_KEY }}
+          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
