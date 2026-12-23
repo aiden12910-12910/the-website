@@ -17,6 +17,10 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
     steps:
       - name: Check Boston local schedule
         id: localtime
@@ -58,6 +62,8 @@ jobs:
         if: steps.localtime.outputs.run == 'true'
         uses: pullfrog/pullfrog@v0
         with:
+          push: restricted
+          shell: restricted
           prompt: |
             Perform the scheduled full-repository audit described in the shared policy JSON below. Inspect current source code, configuration, every README, and repository memory. Repair only confirmed bugs within authorized marked areas, and update documentation only within authorized marked areas. Apply the small-change versus large-change policy. Never push to the default branch, merge, or deploy.
 
