@@ -3,7 +3,8 @@ name: Pullfrog
 run-name: ${{ inputs.name || github.workflow }}
 
 # Pullfrog's GitHub App dispatches this workflow for configured mentions.
-# Enable issue mentions only in the Pullfrog repository console.
+# Disable PR reviews, review replies, CI automations, and non-issue automations
+# in the Pullfrog repository console; enable issue mentions only.
 on:
   workflow_dispatch:
     inputs:
@@ -26,11 +27,21 @@ jobs:
       id-token: write
       contents: read
     steps:
-      - name: Checkout code
+      - name: Checkout repository policy
         uses: actions/checkout@v6
         with:
-          fetch-depth: 1
+          fetch-depth: 0
           persist-credentials: false
+
+      - name: Read shared JSON policy
+        id: policy
+        shell: bash
+        run: |
+          {
+            echo 'json<<PULLFROG_POLICY_EOF'
+            cat .github/pullfrog/policy.json
+            echo 'PULLFROG_POLICY_EOF'
+          } >> "$GITHUB_OUTPUT"
 
       - name: Run Pullfrog
         uses: pullfrog/pullfrog@v0
