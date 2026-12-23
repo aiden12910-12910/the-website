@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository_policy": {
-    "purpose": "Shared operating rules for Pullfrog issue requests and scheduled repository maintenance.",
+    "purpose": "Shared operating rules for scheduled repository maintenance.",
     "scope": {
       "inspect": [
         "All tracked source code and configuration relevant to the task",
@@ -56,28 +56,30 @@
     "reporting": [
       "Summarize inspected areas, findings, changed files, and validation results.",
       "List important bugs or documentation discrepancies that could not be changed because they are outside authorized markers.",
-      "Never claim a test passed unless it was actually run and passed."
-    ]
-  },
-  "issue_mention_mode": {
-    "trigger_intent": "Respond only to an explicit @pullfrog request in a GitHub Issue (issue body or issue comment).",
-    "instructions": [
-      "Use the issue and its discussion as the task context.",
-      "Do not start work on an unrelated issue merely because it exists.",
-      "Do not treat mentions in pull requests, PR reviews, commit messages, or ordinary repository files as issue requests.",
-      "If the request conflicts with repository_policy, follow repository_policy and explain the restriction."
-    ]
+      "Never claim a test passed unless it was actually run and passed.",
+      "Report optional runtime-tool installation failures separately from task failures; do not claim browser capability was available unless verified."
+    ],
+    "runtime_constraints": {
+      "pullfrog_action": "The workflow uses the pinned repository action reference pullfrog/pullfrog@v0. Do not add a second installation path for tools already managed by the action.",
+      "browser_skill": [
+        "The agent-browser skill is installed internally by the Pullfrog runtime; repository workflow YAML does not control that installation.",
+        "If the optional browser skill installation fails, report the actual warning and continue without browser capability when the task can be completed safely.",
+        "Do not retry installation with --force, --allow-scripts, --dangerously-allow-all-scripts, or other flags that bypass package lifecycle protections.",
+        "Do not change package manager configuration, install scripts, or repository dependencies merely to suppress an optional skill-install warning."
+      ]
+    }
   },
   "scheduled_maintenance_mode": {
     "schedule": "Every Wednesday and Saturday at 12:00 America/New_York.",
     "instructions": [
-      "Inspect the current repository code, configuration, every README, and the repository memory file.",
+      "Inspect the current repository source code, configuration, every README, and the repository memory file.",
       "Check for reproducible bugs, stale documentation, and inconsistencies between implementation and documentation.",
       "Automatically repair only confirmed bugs within explicitly authorized marked code areas.",
-      "Update all README files and repository memory only in explicitly authorized marked documentation areas.",
+      "Update README files and repository memory only in explicitly authorized marked documentation areas.",
       "Do not make speculative changes, broad refactors, style-only edits, or dependency upgrades.",
-      "If there are no authorized marked areas, perform the audit and report findings without changing those unmarked areas.",
-      "Apply the small-change versus large-change branch and pull-request policy above."
+      "If there are no authorized marked areas, perform the audit and report findings without changing unmarked areas.",
+      "Apply the small-change versus large-change branch and pull-request policy above.",
+      "Never push to the default branch, merge a pull request, publish, deploy, or trigger a deployment."
     ]
   }
 }
