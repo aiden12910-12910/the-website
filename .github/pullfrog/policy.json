@@ -60,7 +60,7 @@
       "Report optional runtime-tool installation failures separately from task failures; do not claim browser capability was available unless verified."
     ],
     "runtime_constraints": {
-      "pullfrog_action": "The workflow uses the pinned repository action reference pullfrog/pullfrog@v0. Do not add a second installation path for tools already managed by the action.",
+      "pullfrog_action": "The workflow uses the configured action reference pullfrog/pullfrog@v0. Do not add a second installation path for tools already managed by the action.",
       "browser_skill": [
         "The agent-browser skill is installed internally by the Pullfrog runtime; repository workflow YAML does not control that installation.",
         "If the optional browser skill installation fails, report the actual warning and continue without browser capability when the task can be completed safely.",
