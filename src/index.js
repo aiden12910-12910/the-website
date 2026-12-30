@@ -36,32 +36,52 @@ async function readAllowedEmails(env) {
   return { content, sha: data.sha };
 }
 
-async function jsonResponse(obj, status) {
+function jsonResponse(obj, status) {
   return new Response(JSON.stringify(obj), {
     status: status || 200,
-    headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }
+    headers: { 'Content-Type': 'application/json' }
   });
+}
+
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254;
+}
+
+function isSameOriginRequest(request, url) {
+  const secFetchSite = request.headers.get('Sec-Fetch-Site');
+  if (secFetchSite && !['same-origin', 'same-site', 'none'].includes(secFetchSite)) {
+    return false;
+  }
+
+  const origin = request.headers.get('Origin');
+  if (origin && origin !== url.origin) {
+    return false;
+  }
+
+  return true;
 }
 
 async function handleCheckEmail(request, env) {
   let body;
   try { body = await request.json(); } catch (e) { return jsonResponse({ error: 'Invalid JSON' }, 400); }
   const email = String(body && body.email || '').trim().toLowerCase();
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!isValidEmail(email)) {
     return jsonResponse({ error: 'Invalid email format' }, 400);
   }
-  if (!env.MY_GITHUB_TOKEN) return jsonResponse({ error: 'Token not configured' }, 500);
+  if (!env.MY_GITHUB_TOKEN) return jsonResponse({ error: 'Service not configured' }, 500);
 
   try {
     const { content, sha } = await readAllowedEmails(env);
-    const developers = (content.developers || []).map(e => e.toLowerCase());
-    const users = (content.users || []).map(e => e.toLowerCase());
+    const developers = (content.developers || []).map(e => String(e).toLowerCase());
+    const users = (content.users || []).map(e => String(e).toLowerCase());
 
     if (developers.includes(email)) return jsonResponse({ ok: true, role: 'developer', email });
     if (users.includes(email)) return jsonResponse({ ok: true, role: 'user', email });
 
     content.users = content.users || [];
-    content.users.push(email);
+    if (!content.users.map(e => String(e).toLowerCase()).includes(email)) {
+      content.users.push(email);
+    }
     const newB64 = utf8ToB64(JSON.stringify(content, null, 2));
 
     const putRes = await fetch(`${API_BASE}/repos/${REPO}/contents/${FILE_PATH}`, {
@@ -79,7 +99,7 @@ async function handleCheckEmail(request, env) {
     }
     return jsonResponse({ ok: true, role: 'user', email, added: true });
   } catch (err) {
-    return jsonResponse({ error: err.message }, 500);
+    return jsonResponse({ error: 'Internal error' }, 500);
   }
 }
 
@@ -97,22 +117,30 @@ async function handleLogIssue(request, env) {
   let body;
   try { body = await request.json(); } catch (e) { return jsonResponse({ error: 'Invalid JSON' }, 400); }
 
-  const title = body && body.title;
-  const issueBody = body && body.body;
-  const type = (body && body.type) || 'log';
-  const email = (body && body.email) || '';
+  const rawTitle = body && body.title;
+  const rawBody = body && body.body;
+  const type = typeof (body && body.type) === 'string' ? body.type : 'log';
+  const rawEmail = (body && body.email) || '';
 
-  if (typeof title !== 'string' || !title.trim() || typeof issueBody !== 'string' || !issueBody.trim()) {
+  if (typeof rawTitle !== 'string' || !rawTitle.trim() || typeof rawBody !== 'string' || !rawBody.trim()) {
     return jsonResponse({ error: 'Missing title or body' }, 400);
   }
-  if (!env.MY_GITHUB_TOKEN) return jsonResponse({ error: 'Token not configured' }, 500);
+
+  const title = rawTitle.trim().slice(0, 256);
+  const issueBody = rawBody.slice(0, 60000);
+  const email = String(rawEmail).trim().toLowerCase().slice(0, 254);
+  if (email && !isValidEmail(email)) {
+    return jsonResponse({ error: 'Invalid email format' }, 400);
+  }
+
+  if (!env.MY_GITHUB_TOKEN) return jsonResponse({ error: 'Service not configured' }, 500);
 
   try {
     if (!(await isIssueReportsEnabled(env))) {
       return jsonResponse({ error: 'Issue reports are currently disabled' }, 503);
     }
   } catch (err) {
-    return jsonResponse({ error: 'Unable to verify issue report status; submissions are blocked', details: err.message }, 503);
+    return jsonResponse({ error: 'Unable to verify issue report status; submissions are blocked' }, 503);
   }
 
   const labelsByType = {
@@ -123,8 +151,8 @@ async function handleLogIssue(request, env) {
   };
   const labels = labelsByType[type] || ['no-name'];
   const issue = {
-    title: title.trim(),
-    body: email ? `**Reporter Email:** ${String(email).trim()}\n\n---\n\n${issueBody}` : issueBody,
+    title,
+    body: email ? `**Reporter Email:** ${email}\n\n---\n\n${issueBody}` : issueBody,
     labels
   };
 
@@ -143,13 +171,13 @@ async function handleLogIssue(request, env) {
       text = await res.text();
     }
 
-    if (!res.ok) return jsonResponse({ error: 'GitHub API error', details: text }, res.status);
+    if (!res.ok) return jsonResponse({ error: 'GitHub API error' }, res.status);
 
     let data;
     try { data = JSON.parse(text); } catch (e) { return jsonResponse({ error: 'Invalid response from GitHub' }, 502); }
-    return jsonResponse({ ok: true, data });
+    return jsonResponse({ ok: true, data: { number: data.number, url: data.html_url } });
   } catch (err) {
-    return jsonResponse({ error: err.message }, 500);
+    return jsonResponse({ error: 'Internal error' }, 500);
   }
 }
 
@@ -157,12 +185,12 @@ async function handleTriggerClearIssues(request, env) {
   let body;
   try { body = await request.json(); } catch (e) { return jsonResponse({ error: 'Invalid JSON' }, 400); }
   const email = String(body && body.email || '').trim().toLowerCase();
-  if (!env.MY_GITHUB_TOKEN) return jsonResponse({ error: 'Token not configured' }, 500);
+  if (!env.MY_GITHUB_TOKEN) return jsonResponse({ error: 'Service not configured' }, 500);
 
   try {
     const { content } = await readAllowedEmails(env);
-    const developers = (content.developers || []).map(e => e.toLowerCase());
-    if (!email || !developers.includes(email)) return jsonResponse({ error: 'Forbidden' }, 403);
+    const developers = (content.developers || []).map(e => String(e).toLowerCase());
+    if (!isValidEmail(email) || !developers.includes(email)) return jsonResponse({ error: 'Forbidden' }, 403);
 
     const res = await fetch(`${API_BASE}/repos/${REPO}/dispatches`, {
       method: 'POST',
@@ -170,12 +198,11 @@ async function handleTriggerClearIssues(request, env) {
       body: JSON.stringify({ event_type: 'clear-issues' })
     });
     if (!res.ok) {
-      const text = await res.text();
-      return jsonResponse({ error: 'GitHub API error', details: text }, res.status);
+      return jsonResponse({ error: 'GitHub API error' }, res.status);
     }
     return jsonResponse({ ok: true });
   } catch (err) {
-    return jsonResponse({ error: err.message }, 500);
+    return jsonResponse({ error: 'Internal error' }, 500);
   }
 }
 
@@ -184,6 +211,15 @@ async function handleTriggerClearIssues(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (url.pathname.startsWith('/api/')) {
+      if (request.method !== 'POST') {
+        return jsonResponse({ error: 'Method not allowed' }, 405);
+      }
+      if (!isSameOriginRequest(request, url)) {
+        return jsonResponse({ error: 'Forbidden' }, 403);
+      }
+    }
 
     if (url.pathname === '/api/check-email' && request.method === 'POST') return handleCheckEmail(request, env);
     if (url.pathname === '/api/log-issue' && request.method === 'POST') return handleLogIssue(request, env);
