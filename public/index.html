@@ -60,17 +60,15 @@
             
 
             
-            <span class="game-link" style="cursor: pointer; text-decoration: underline; display: inline-block; margin-bottom: 12px;"
-                  onclick="document.getElementById('infoModal').style.display='flex'">
+            <button class="game-link" style="text-decoration: underline; font-size: 15px; padding: 8px 16px; background: transparent; border: none; cursor: pointer; color: var(--link);" onclick="document.getElementById('infoModal').style.display='flex'">
                 📖 How to use / 使用说明
-            </span>
+            </button>
 
             <div id="infoModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 99999; align-items: center; justify-content: center;" onclick="if(event.target===this) this.style.display='none'">
                 <div style="background: var(--bg); color: var(--text); border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.25); width: 92%; max-width: 900px; height: 90vh; display: flex; flex-direction: column; position: relative; box-sizing: border-box;">
+                    <button style="position: absolute; top: -12px; right: -12px; width: 32px; height: 32px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); cursor: pointer; font-size: 18px; line-height: 1; display: flex; align-items: center; justify-content: center; color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onclick="document.getElementById('infoModal').style.display='none'" aria-label="Close">&times;</button>
                     <div style="padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;">
                         <h2 style="margin: 0; font-size: 20px; color: var(--heading);">📖 How to use / 使用说明</h2>
-                        <span style="cursor: pointer; color: var(--text-muted); font-size: 28px; line-height: 1; user-select: none; padding: 0 8px;"
-                              onclick="document.getElementById('infoModal').style.display='none'">&times;</span>
                     </div>
                     <div style="flex: 1; overflow-y: auto; padding: 24px; font-size: 14px; line-height: 1.7; color: var(--text);">
                         <section style="margin-bottom: 32px;">
@@ -200,10 +198,10 @@ location.reload();</pre>
             <a href="https://github.com/aiden12910-12910/the-website/issues" target="_blank" class="game-link">@. Issues on GitHub / GitHub Issues</a>
             <a href="https://the-website.plat1num.dpdns.org/License/LICENSE.txt" target="_blank" class="game-link">MIT License / MIT 许可证</a>
 
-            <span id="issueTrigger" class="game-link" style="display: none; cursor: pointer; text-decoration: underline;" onclick="document.getElementById('issueModal').style.display='flex'">Leave an Issue / Comment / 留言或反馈</span>
+            <button id="issueTrigger" class="game-link" style="display: none; text-decoration: underline; font-size: 15px; padding: 8px 16px; background: transparent; border: none; cursor: pointer; color: var(--link);" onclick="document.getElementById('issueModal').style.display='flex'">Leave an Issue / Comment / 留言或反馈</button>
             <div id="issueModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); z-index: 9999; align-items: center; justify-content: center;" onclick="if(event.target===this) this.style.display='none'">
                 <div style="background: var(--bg); color: var(--text); padding: 30px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); width: 90%; max-width: 500px; position: relative; box-sizing: border-box;">
-                    <span class="game-link" style="position: absolute; top: 10px; right: 15px; font-size: 22px; cursor: pointer; color: var(--text-muted); user-select: none;" onclick="document.getElementById('issueModal').style.display='none'">&times;</span>
+                    <button style="position: absolute; top: -12px; right: -12px; width: 32px; height: 32px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); cursor: pointer; font-size: 18px; line-height: 1; display: flex; align-items: center; justify-content: center; color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onclick="document.getElementById('issueModal').style.display='none'" aria-label="Close">&times;</button>
                     <h3 style="color: var(--heading); margin-top: 0; margin-bottom: 15px; font-size: 18px;">##Leave an Issue or Comment / 留言或反馈</h3>
                     <form id="issueForm">
                         <textarea id="issueContent" style="width: 100%; height: 150px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-family: monospace; font-size: 14px; box-sizing: border-box; resize: vertical; background: var(--screen-bg); color: var(--screen-text);" placeholder="Type your message here... / 在这里输入你的留言……"></textarea>
@@ -218,10 +216,10 @@ location.reload();</pre>
                 </div>
             </div>
 
-            <span style="color: var(--text); cursor: pointer; text-decoration: underline; font-size: 16px;" onclick="document.getElementById('customModal').style.display='flex'">More Info / 更多信息</span>
+            <button class="game-link" style="text-decoration: underline; font-size: 16px; padding: 8px 16px; background: transparent; border: none; cursor: pointer; color: var(--link);" onclick="document.getElementById('customModal').style.display='flex'">More Info / 更多信息</button>
             <div id="customModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); z-index: 9999; align-items: center; justify-content: center;" onclick="if(event.target===this) this.style.display='none'">
                 <div style="background: var(--bg); color: var(--text); padding: 30px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); width: 90%; max-width: 450px; position: relative; box-sizing: border-box;">
-                    <span class="game-link" style="position: absolute; top: 10px; right: 15px; font-size: 22px; cursor: pointer; color: var(--text-muted); user-select: none;" onclick="document.getElementById('customModal').style.display='none'">&times;</span>
+                    <button style="position: absolute; top: -12px; right: -12px; width: 32px; height: 32px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); cursor: pointer; font-size: 18px; line-height: 1; display: flex; align-items: center; justify-content: center; color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onclick="document.getElementById('customModal').style.display='none'" aria-label="Close">&times;</button>
                     <p style="color: var(--text); font-size: 15px; line-height: 1.6; margin: 0;">
                     This website was created with AI assistance. Visit my GitHub project page at https://github.com/aiden12910-12910/the-website/ to learn more. Please leave a comment if you have suggestions for unblocked websites, or if a link stops working. Type "123456" to unlock the site — the calculator on the cover page is fully functional. This site will be updated frequently. All "block" or "blocked" in this website means "blocked by the school firewall". — Oct. 5, 2026<br><br>
                     本网站是在 AI 协助下创建的。想了解更多，请访问我的 GitHub 项目页面：https://github.com/aiden12910-12910/the-website/。如果你有推荐的无屏蔽网站，或者发现某个链接失效了，欢迎留言。输入 “123456” 即可解锁本站 —— 封面上的计算器是完全可用的。本站会经常更新。本网站中所有 “block” 或 “blocked” 都指“被学校防火墙屏蔽”。 —— 2026 年 10 月 5 日
@@ -377,7 +375,7 @@ location.reload();</pre>
             <div class="win-section-title" style="margin-top:16px;">Add / Subtract Days / 加减天数</div>
             <div class="win-fn-row">
                 <input type="date" id="date-base" class="win-text-input">
-                <input type="number" id="date-days" class="win-text-input" placeholder="±days" value="0">
+                <input type="number" id="date-days" class="win-text-input" placeholder="±days" value="0" step="1">
                 <button class="win-btn win-eq" onclick="winDateAdd()">Apply</button>
             </div>
             <div id="date-add-result" class="win-result-small">—</div>
@@ -386,7 +384,7 @@ location.reload();</pre>
         <div id="win-panel-currency" class="win-panel" style="display:none;">
             <div class="win-section-title">Currency Converter / 货币换算</div>
             <div class="win-fn-row">
-                <input type="number" id="curr-amount" class="win-text-input" placeholder="100" value="100">
+                <input type="number" id="curr-amount" class="win-text-input" placeholder="100" value="100" step="any" min="0">
                 <select id="curr-from" class="win-text-input"><option value="USD">USD</option><option value="CNY">CNY</option><option value="EUR">EUR</option><option value="JPY">JPY</option><option value="GBP">GBP</option></select>
                 <span style="color:var(--text-muted);">→</span>
                 <select id="curr-to" class="win-text-input"><option value="CNY">CNY</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="JPY">JPY</option><option value="GBP">GBP</option></select>
@@ -399,7 +397,7 @@ location.reload();</pre>
         <div id="win-panel-volume" class="win-panel" style="display:none;">
             <div class="win-section-title">Volume Converter / 体积换算</div>
             <div class="win-fn-row">
-                <input type="number" id="vol-amount" class="win-text-input" placeholder="1" value="1">
+                <input type="number" id="vol-amount" class="win-text-input" placeholder="1" value="1" step="any" min="0">
                 <select id="vol-from" class="win-text-input"><option value="L">Liter</option><option value="mL">Milliliter</option><option value="m3">Cubic meter</option><option value="gal">Gallon (US)</option><option value="qt">Quart (US)</option><option value="pt">Pint (US)</option><option value="cup">Cup (US)</option><option value="floz">Fluid ounce (US)</option></select>
                 <span style="color:var(--text-muted);">→</span>
                 <select id="vol-to" class="win-text-input"><option value="mL">Milliliter</option><option value="L">Liter</option><option value="m3">Cubic meter</option><option value="gal">Gallon (US)</option><option value="qt">Quart (US)</option><option value="pt">Pint (US)</option><option value="cup">Cup (US)</option><option value="floz">Fluid ounce (US)</option></select>
@@ -411,7 +409,7 @@ location.reload();</pre>
         <div id="win-panel-length" class="win-panel" style="display:none;">
             <div class="win-section-title">Length Converter / 长度换算</div>
             <div class="win-fn-row">
-                <input type="number" id="len-amount" class="win-text-input" placeholder="1" value="1">
+                <input type="number" id="len-amount" class="win-text-input" placeholder="1" value="1" step="any" min="0">
                 <select id="len-from" class="win-text-input"><option value="m">Meter</option><option value="km">Kilometer</option><option value="cm">Centimeter</option><option value="mm">Millimeter</option><option value="mi">Mile</option><option value="yd">Yard</option><option value="ft">Foot</option><option value="in">Inch</option></select>
                 <span style="color:var(--text-muted);">→</span>
                 <select id="len-to" class="win-text-input"><option value="ft">Foot</option><option value="m">Meter</option><option value="km">Kilometer</option><option value="cm">Centimeter</option><option value="mm">Millimeter</option><option value="mi">Mile</option><option value="yd">Yard</option><option value="in">Inch</option></select>

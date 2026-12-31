@@ -667,6 +667,8 @@ function winTokensToDisplay() {
 }
 
 function winCheckUnlock() {
+    // Only allow unlock in Standard and Scientific modes
+    if (winCurrentMode !== 'standard' && winCurrentMode !== 'scientific') return;
     if (winInputSequence.indexOf('123456') !== -1) {
         if (typeof unlockSecretZone === 'function') unlockSecretZone();
     }
@@ -681,6 +683,11 @@ function winSetMode(mode) {
     document.querySelectorAll('.win-mode').forEach(function(btn) {
         btn.classList.toggle('active', btn.getAttribute('data-mode') === mode);
     });
+    // Show/hide the standard/scientific display based on mode
+    var displayEl = document.getElementById('win-display');
+    if (displayEl) {
+        displayEl.style.display = (mode === 'standard' || mode === 'scientific') ? 'flex' : 'none';
+    }
     if (mode === 'programmer') winProgSetBase(winProgBase);
     winUpdateDisplay();
 }
@@ -869,6 +876,9 @@ function winReset() {
     ['date-result','date-add-result','curr-result','vol-result','len-result'].forEach(function(id) {
         var el = document.getElementById(id); if (el) el.textContent = '—';
     });
+    // Ensure display is visible (reset defaults to scientific mode)
+    var displayEl = document.getElementById('win-display');
+    if (displayEl) displayEl.style.display = 'flex';
 }
 
 function winProgSetBase(base) {
