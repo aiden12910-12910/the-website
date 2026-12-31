@@ -876,9 +876,11 @@ function winReset() {
     ['date-result','date-add-result','curr-result','vol-result','len-result'].forEach(function(id) {
         var el = document.getElementById(id); if (el) el.textContent = '—';
     });
-    // Ensure display is visible (reset defaults to scientific mode)
+    // Keep the shared display consistent with the currently selected mode.
     var displayEl = document.getElementById('win-display');
-    if (displayEl) displayEl.style.display = 'flex';
+    if (displayEl) {
+        displayEl.style.display = (winCurrentMode === 'standard' || winCurrentMode === 'scientific') ? 'flex' : 'none';
+    }
 }
 
 function winProgSetBase(base) {
@@ -962,11 +964,26 @@ function winDateAdd() {
 
 var winRates = { USD: 1, CNY: 6.72, EUR: 0.89, JPY: 158.5, GBP: 0.75 };
 function winCurrency() {
-    var amt = parseFloat(document.getElementById('curr-amount').value) || 0;
-    var from = document.getElementById('curr-from').value;
-    var to = document.getElementById('curr-to').value;
+    var amountEl = document.getElementById('curr-amount');
+    var resultEl = document.getElementById('curr-result');
+    var fromEl = document.getElementById('curr-from');
+    var toEl = document.getElementById('curr-to');
+    if (!amountEl || !resultEl || !fromEl || !toEl) return;
+
+    var amt = amountEl.valueAsNumber;
+    var from = fromEl.value;
+    var to = toEl.value;
+    if (amountEl.value.trim() === '' || !Number.isFinite(amt) ||
+        !Object.prototype.hasOwnProperty.call(winRates, from) ||
+        !Object.prototype.hasOwnProperty.call(winRates, to)) {
+        resultEl.textContent = 'Enter a valid amount / 请输入有效金额';
+        return;
+    }
+
     var result = (amt / winRates[from]) * winRates[to];
-    document.getElementById('curr-result').textContent = formatNumber(result) + ' ' + to;
+    resultEl.textContent = Number.isFinite(result)
+        ? formatNumber(result) + ' ' + to
+        : 'Error';
 }
 
 var winVolFactors = { L: 1, mL: 0.001, m3: 1000, gal: 3.78541, qt: 0.946353, pt: 0.473176, cup: 0.236588, floz: 0.0295735 };
