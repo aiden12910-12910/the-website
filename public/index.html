@@ -244,7 +244,7 @@ location.reload();</pre>
             </div>
         </div>
 
-        <div class="win-display">
+        <div id="win-display" class="win-display">
             <div class="win-indicator" id="win-indicator">DEG</div>
             <div class="win-expr" id="win-expr"></div>
             <div class="win-result" id="win-result">0</div>
@@ -384,7 +384,7 @@ location.reload();</pre>
         <div id="win-panel-currency" class="win-panel" style="display:none;">
             <div class="win-section-title">Currency Converter / 货币换算</div>
             <div class="win-fn-row">
-                <input type="number" id="curr-amount" class="win-text-input" placeholder="100" value="100" step="any" min="0">
+                <input type="number" id="curr-amount" class="win-text-input" placeholder="100" value="100" step="any" inputmode="decimal" autocomplete="off">
                 <select id="curr-from" class="win-text-input"><option value="USD">USD</option><option value="CNY">CNY</option><option value="EUR">EUR</option><option value="JPY">JPY</option><option value="GBP">GBP</option></select>
                 <span style="color:var(--text-muted);">→</span>
                 <select id="curr-to" class="win-text-input"><option value="CNY">CNY</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="JPY">JPY</option><option value="GBP">GBP</option></select>
