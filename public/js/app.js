@@ -265,6 +265,15 @@
 var iframeLoadTimeout = null;
 var currentIframeUrl = '';
 
+function isSafeHttpUrl(url) {
+    try {
+        var parsed = new URL(url, window.location.origin);
+        return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    } catch (e) {
+        return false;
+    }
+}
+
 function openSiteInside(url) {
     var layer = document.getElementById('secure-backdoor-layer');
     var iframe = document.getElementById('secure-iframe-target');
@@ -273,7 +282,11 @@ function openSiteInside(url) {
     var gameZone = document.getElementById('secret-game-zone');
     var errorOverlay = document.getElementById('iframe-error-overlay');
 
-    if (!layer || !iframe) { window.open(url, '_blank'); return; }
+    if (typeof url !== 'string' || !isSafeHttpUrl(url)) {
+        return;
+    }
+
+    if (!layer || !iframe) { window.open(url, '_blank', 'noopener,noreferrer'); return; }
 
     currentIframeUrl = url;
     if (errorOverlay) errorOverlay.style.display = 'none';
@@ -285,7 +298,7 @@ function openSiteInside(url) {
     if (window.devRecordUrl) window.devRecordUrl(url);
     if (window.addLog) window.addLog('OpenSiteInside', { target: url });
 
-    try { iframe.src = url; } catch (e) { window.open(url, '_blank'); return; }
+    try { iframe.src = url; } catch (e) { window.open(url, '_blank', 'noopener,noreferrer'); return; }
 
     if (iframeLoadTimeout) clearTimeout(iframeLoadTimeout);
     iframeLoadTimeout = null;
@@ -423,6 +436,15 @@ window.hideLoginUI = function() {
 var DEV_ALLOWED_EMAILS = ['aidenliu2026@gmail.com'];
 var devUrlHistory = [];
 
+function escapeHtml(value) {
+    return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 window.devRecordUrl = function(url) {
     if (!url) return;
     var entry = new Date().toLocaleTimeString() + ' — ' + url;
@@ -431,7 +453,7 @@ window.devRecordUrl = function(url) {
     var currentEl = document.getElementById('dev-current-url');
     if (currentEl) currentEl.textContent = url;
     var historyEl = document.getElementById('dev-url-history');
-    if (historyEl) historyEl.innerHTML = devUrlHistory.map(function(e) { return '<div>' + e + '</div>'; }).join('');
+    if (historyEl) historyEl.innerHTML = devUrlHistory.map(function(e) { return '<div>' + escapeHtml(e) + '</div>'; }).join('');
 };
 
 window.devClearHistory = function() {
@@ -534,7 +556,7 @@ window.devRefreshIdentity = function() {
             expireText = hours + 'h ' + mins + 'm';
         }
     } else if (memRole) expireText = 'session only';
-    idEl.innerHTML = '<div>ID: ' + id + '</div><div>Email: ' + email + '</div><div>Type: ' + typeText + '</div><div>Expires in: ' + expireText + '</div>';
+    idEl.innerHTML = '<div>ID: ' + escapeHtml(id) + '</div><div>Email: ' + escapeHtml(email) + '</div><div>Type: ' + escapeHtml(typeText) + '</div><div>Expires in: ' + escapeHtml(expireText) + '</div>';
 };
 
 window.devLogBufferCount = 0;
@@ -550,8 +572,8 @@ window.devRefreshRecentLogs = function() {
     var el = document.getElementById('dev-recent-logs');
     if (!el) return;
     var snapshot = window.getLogSnapshot ? window.getLogSnapshot() : [];
-    if (snapshot.length === 0) { el.innerHTML = '(empty)'; return; }
-    el.innerHTML = snapshot.map(function(line) { return '<div>' + line + '</div>'; }).join('');
+    if (snapshot.length === 0) { el.textContent = '(empty)'; return; }
+    el.innerHTML = snapshot.map(function(line) { return '<div>' + escapeHtml(line) + '</div>'; }).join('');
 };
 
 window.devRefreshPerf = function() {
