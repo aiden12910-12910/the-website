@@ -337,10 +337,8 @@ function forceReturnToHome() {
     currentIframeUrl = '';
 
     if (typeof winReset === 'function') winReset();
-    var exprEl = document.getElementById('win-expr');
-    if (exprEl) exprEl.textContent = '';
-    var resultEl = document.getElementById('win-result');
-    if (resultEl) resultEl.textContent = '0';
+    // Reset to scientific mode to ensure display is visible
+    if (typeof winSetMode === 'function') winSetMode('scientific');
 
     var issueTrigger = document.getElementById('issueTrigger');
     if (issueTrigger) issueTrigger.style.display = 'none';
@@ -667,6 +665,8 @@ function winTokensToDisplay() {
 }
 
 function winCheckUnlock() {
+    // Only allow secret zone unlock in Standard and Scientific modes
+    if (winCurrentMode !== 'standard' && winCurrentMode !== 'scientific') return;
     if (winInputSequence.indexOf('123456') !== -1) {
         if (typeof unlockSecretZone === 'function') unlockSecretZone();
     }
@@ -681,6 +681,12 @@ function winSetMode(mode) {
     document.querySelectorAll('.win-mode').forEach(function(btn) {
         btn.classList.toggle('active', btn.getAttribute('data-mode') === mode);
     });
+    // Hide display in Programmer, Date, Currency, Volume, Length modes
+    var displayEl = document.getElementById('win-display');
+    if (displayEl) {
+        var showDisplay = (mode === 'standard' || mode === 'scientific');
+        displayEl.style.display = showDisplay ? 'block' : 'none';
+    }
     if (mode === 'programmer') winProgSetBase(winProgBase);
     winUpdateDisplay();
 }
